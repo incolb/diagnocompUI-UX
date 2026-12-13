@@ -1,0 +1,490 @@
+{
+  "packageVersion": "1.0",
+  "source": "DIAGNOCOMP_UI_IMPLEMENTATION_TASK.md",
+  "purpose": "Implementation reference only. Do not load remote URLs at runtime. Extend the six seed colors with the semantic resources in section 6.2.",
+  "storageKey": "presetId",
+  "suggestedFallbackIfNoExistingDefault": "fluent-2",
+  "presets": [
+    {
+      "designId": "D01",
+      "presetId": "glassmorphism",
+      "displayName": "Glassmorphism",
+      "selections": [
+        {
+          "selectionId": "S01",
+          "catalogId": "A01"
+        }
+      ],
+      "galleryTextUz": "Shaffof ustunlar model, sensorlar va tafsilotlarni bir vaqtda ko‘rsatadi.",
+      "seedColors": {
+        "Background": "#101B32",
+        "Surface": "#203551",
+        "Text": "#F1F7FF",
+        "Muted": "#C0D4EC",
+        "Accent": "#8BDEFF",
+        "OnAccent": "#102237"
+      },
+      "seedDip": {
+        "panelRadius": 16,
+        "panelPadding": 18,
+        "sensorRowHeight": 38
+      },
+      "references": [
+        {
+          "title": "Funnel Analytics Dashboard",
+          "url": "https://dribbble.com/shots/27523418-Glassmorphism-Funnel-Analytics-Dashboard"
+        }
+      ]
+    },
+    {
+      "designId": "D02",
+      "presetId": "modern-minimalism",
+      "displayName": "Modern Minimalism",
+      "selections": [
+        {
+          "selectionId": "S02",
+          "catalogId": "A02"
+        }
+      ],
+      "galleryTextUz": "Yirik qiymat va sodda grafik asosiy ko‘rsatkichni ajratadi.",
+      "seedColors": {
+        "Background": "#F7F8FA",
+        "Surface": "#FFFFFF",
+        "Text": "#19212D",
+        "Muted": "#536171",
+        "Accent": "#155AC5",
+        "OnAccent": "#FFFFFF"
+      },
+      "seedDip": {
+        "panelRadius": 8,
+        "panelPadding": 24,
+        "sensorRowHeight": 42
+      },
+      "references": [
+        {
+          "title": "Minimal Dashboard",
+          "url": "https://dribbble.com/shots/27010307-Minimal-Dashboard"
+        }
+      ]
+    },
+    {
+      "designId": "D03",
+      "presetId": "neumorphism",
+      "displayName": "Soft UI / Neumorphism",
+      "selections": [
+        {
+          "selectionId": "S03",
+          "catalogId": "A03"
+        },
+        {
+          "selectionId": "S14",
+          "catalogId": "B12"
+        }
+      ],
+      "galleryTextUz": "Yumshoq relyef tugma va tanlangan holatni ajratadi.",
+      "seedColors": {
+        "Background": "#E6ECF3",
+        "Surface": "#E6ECF3",
+        "Text": "#172C43",
+        "Muted": "#465B70",
+        "Accent": "#1853A1",
+        "OnAccent": "#FFFFFF"
+      },
+      "seedDip": {
+        "panelRadius": 18,
+        "panelPadding": 20,
+        "sensorRowHeight": 42
+      },
+      "references": [
+        {
+          "title": "Soft UI Dashboard Concept",
+          "url": "https://dribbble.com/shots/9963450-Neomorphism-Soft-UI-Dashboard-Concept"
+        }
+      ]
+    },
+    {
+      "designId": "D04",
+      "presetId": "bento-grid",
+      "displayName": "Bento Grid",
+      "selections": [
+        {
+          "selectionId": "S04",
+          "catalogId": "A04"
+        },
+        {
+          "selectionId": "S12",
+          "catalogId": "B05"
+        }
+      ],
+      "galleryTextUz": "Turli o‘lchamdagi kartalar mavjud qurilmalarga qarab joylashadi.",
+      "seedColors": {
+        "Background": "#10141C",
+        "Surface": "#1C2330",
+        "Text": "#F5F8FC",
+        "Muted": "#B7C4D4",
+        "Accent": "#8BE3C3",
+        "OnAccent": "#0C2820"
+      },
+      "seedDip": {
+        "panelRadius": 16,
+        "panelPadding": 16,
+        "sensorRowHeight": 36
+      },
+      "references": [
+        {
+          "title": "Bento Grid & Dashboard",
+          "url": "https://dribbble.com/shots/25765472-Bento-grid-dashboard-for-revops-startup"
+        }
+      ]
+    },
+    {
+      "designId": "D05",
+      "presetId": "futuristic-hud",
+      "displayName": "Futuristic HUD / FUI",
+      "selections": [
+        {
+          "selectionId": "S05",
+          "catalogId": "A05"
+        }
+      ],
+      "galleryTextUz": "Model atrofidagi qisqa belgilar faol detal va o‘lchovlarni ko‘rsatadi.",
+      "seedColors": {
+        "Background": "#071319",
+        "Surface": "#10232E",
+        "Text": "#E6F9FF",
+        "Muted": "#A4C6D2",
+        "Accent": "#69DEF5",
+        "OnAccent": "#082029"
+      },
+      "seedDip": {
+        "panelRadius": 3,
+        "panelPadding": 12,
+        "sensorRowHeight": 34
+      },
+      "references": [
+        {
+          "title": "Network Cockpit × FUI",
+          "url": "https://dribbble.com/shots/23744111-Network-Cockpit-x-FUI"
+        }
+      ]
+    },
+    {
+      "designId": "D06",
+      "presetId": "industrial",
+      "displayName": "Industrial UI",
+      "selections": [
+        {
+          "selectionId": "S06",
+          "catalogId": "A06"
+        }
+      ],
+      "galleryTextUz": "Tekis ustunlar va holat belgilari uskunalarni tez solishtirishga yordam beradi.",
+      "seedColors": {
+        "Background": "#DDE3E7",
+        "Surface": "#F4F6F7",
+        "Text": "#18242D",
+        "Muted": "#40515D",
+        "Accent": "#07557A",
+        "OnAccent": "#FFFFFF"
+      },
+      "seedDip": {
+        "panelRadius": 3,
+        "panelPadding": 12,
+        "sensorRowHeight": 38
+      },
+      "references": [
+        {
+          "title": "Smart Factory Dashboard",
+          "url": "https://dribbble.com/shots/26160280-Smart-Factory-Dashboard-Robotics-Analytics-Monitoring"
+        }
+      ]
+    },
+    {
+      "designId": "D07",
+      "presetId": "monochrome",
+      "displayName": "Monochrome UI",
+      "selections": [
+        {
+          "selectionId": "S07",
+          "catalogId": "A07"
+        }
+      ],
+      "galleryTextUz": "Oq-qora sirtlar, chiziq turlari va belgilar holatlarni ajratadi.",
+      "seedColors": {
+        "Background": "#111111",
+        "Surface": "#202020",
+        "Text": "#FAFAFA",
+        "Muted": "#BBBBBB",
+        "Accent": "#F2F2F2",
+        "OnAccent": "#151515"
+      },
+      "seedDip": {
+        "panelRadius": 4,
+        "panelPadding": 16,
+        "sensorRowHeight": 36
+      },
+      "references": [
+        {
+          "title": "Monochrome Dashboard tanlovi",
+          "url": "https://dribbble.com/search/dashboard-monochrome"
+        }
+      ]
+    },
+    {
+      "designId": "D08",
+      "presetId": "linear",
+      "displayName": "Linear Style",
+      "selections": [
+        {
+          "selectionId": "S08",
+          "catalogId": "B01"
+        }
+      ],
+      "galleryTextUz": "Ixcham satrlar va tezkor qidiruv katta sensor ro‘yxatini boshqarishga yordam beradi.",
+      "seedColors": {
+        "Background": "#101114",
+        "Surface": "#191A1F",
+        "Text": "#F1F2F5",
+        "Muted": "#ACAFBA",
+        "Accent": "#B3B7FF",
+        "OnAccent": "#191A30"
+      },
+      "seedDip": {
+        "panelRadius": 6,
+        "panelPadding": 12,
+        "sensorRowHeight": 32
+      },
+      "references": [
+        {
+          "title": "Linear interfeys tahlili",
+          "url": "https://linear.app/now/behind-the-latest-design-refresh"
+        }
+      ]
+    },
+    {
+      "designId": "D09",
+      "presetId": "fluent-2",
+      "displayName": "Fluent Design 2",
+      "selections": [
+        {
+          "selectionId": "S09",
+          "catalogId": "B02"
+        }
+      ],
+      "galleryTextUz": "Windows uslubidagi navigatsiya va guruhlar oyna kengligiga moslashadi.",
+      "seedColors": {
+        "Background": "#F0F4F9",
+        "Surface": "#FFFFFF",
+        "Text": "#1C222B",
+        "Muted": "#536173",
+        "Accent": "#005FB8",
+        "OnAccent": "#FFFFFF"
+      },
+      "seedDip": {
+        "panelRadius": 8,
+        "panelPadding": 16,
+        "sensorRowHeight": 40
+      },
+      "references": [
+        {
+          "title": "Microsoft NavigationView",
+          "url": "https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/navigationview"
+        },
+        {
+          "title": "Windows materiallari",
+          "url": "https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/materials"
+        }
+      ]
+    },
+    {
+      "designId": "D10",
+      "presetId": "spatial-glass",
+      "displayName": "Spatial Glass",
+      "selections": [
+        {
+          "selectionId": "S10",
+          "catalogId": "B03"
+        }
+      ],
+      "galleryTextUz": "Markazda katta model, chetda ixcham tafsilotlar va pastda suzuvchi menyu.",
+      "seedColors": {
+        "Background": "#182536",
+        "Surface": "#2D4056",
+        "Text": "#FFFFFF",
+        "Muted": "#DBE6F4",
+        "Accent": "#EAF5FF",
+        "OnAccent": "#1D3042"
+      },
+      "seedDip": {
+        "panelRadius": 24,
+        "panelPadding": 20,
+        "sensorRowHeight": 42
+      },
+      "references": [
+        {
+          "title": "Apple · Design for spatial user interfaces",
+          "url": "https://developer.apple.com/videos/play/wwdc2023/10076/"
+        }
+      ]
+    },
+    {
+      "designId": "D11",
+      "presetId": "cad-engineering",
+      "displayName": "CAD Engineering",
+      "selections": [
+        {
+          "selectionId": "S11",
+          "catalogId": "B04"
+        }
+      ],
+      "galleryTextUz": "Komponentlar daraxti, 3D maydon va xususiyatlar bitta tanlovga bog‘langan.",
+      "seedColors": {
+        "Background": "#1A2028",
+        "Surface": "#28313C",
+        "Text": "#F0F5FA",
+        "Muted": "#B7C4D1",
+        "Accent": "#74BFFF",
+        "OnAccent": "#112739"
+      },
+      "seedDip": {
+        "panelRadius": 2,
+        "panelPadding": 10,
+        "sensorRowHeight": 32
+      },
+      "references": [
+        {
+          "title": "Autodesk Fusion · Edit In Place",
+          "url": "https://help.autodesk.com/cloudhelp/ENU/Fusion-Assemble/files/ASM-EDIT-IN-PLACE.htm"
+        }
+      ]
+    },
+    {
+      "designId": "D12",
+      "presetId": "scientific-telemetry",
+      "displayName": "Scientific Telemetry",
+      "selections": [
+        {
+          "selectionId": "S13",
+          "catalogId": "B09"
+        }
+      ],
+      "galleryTextUz": "Grafiklar va vaqt o‘qi sensor tarixini tahlil qilishga yordam beradi.",
+      "seedColors": {
+        "Background": "#111317",
+        "Surface": "#1B1F26",
+        "Text": "#F2F3F5",
+        "Muted": "#B9C1CC",
+        "Accent": "#86D9AA",
+        "OnAccent": "#09271D"
+      },
+      "seedDip": {
+        "panelRadius": 4,
+        "panelPadding": 12,
+        "sensorRowHeight": 34
+      },
+      "references": [
+        {
+          "title": "Grafana · Nvidia GPU Metrics",
+          "url": "https://grafana.com/grafana/dashboards/14574-nvidia-gpu-metrics/"
+        }
+      ]
+    },
+    {
+      "designId": "D13",
+      "presetId": "shadcn-ui",
+      "displayName": "shadcn/ui Style",
+      "selections": [
+        {
+          "selectionId": "S15",
+          "catalogId": "B13"
+        }
+      ],
+      "galleryTextUz": "Nozik hoshiyali kartalar, jadvallar va varaqlar bir xil tartibda joylashadi.",
+      "seedColors": {
+        "Background": "#FAFAFA",
+        "Surface": "#FFFFFF",
+        "Text": "#18181B",
+        "Muted": "#5C5C66",
+        "Accent": "#18181B",
+        "OnAccent": "#FFFFFF"
+      },
+      "seedDip": {
+        "panelRadius": 10,
+        "panelPadding": 16,
+        "sensorRowHeight": 36
+      },
+      "references": [
+        {
+          "title": "shadcn/ui · Dashboard Blocks",
+          "url": "https://ui.shadcn.com/blocks/dashboard"
+        }
+      ]
+    },
+    {
+      "designId": "D14",
+      "presetId": "blueprint",
+      "displayName": "Blueprint UI",
+      "selections": [
+        {
+          "selectionId": "S16",
+          "catalogId": "B21"
+        }
+      ],
+      "galleryTextUz": "Texnik to‘r va raqamlangan izohlar detallarning joyini ko‘rsatadi.",
+      "seedColors": {
+        "Background": "#0D2746",
+        "Surface": "#14385D",
+        "Text": "#F1F8FF",
+        "Muted": "#BAD1EA",
+        "Accent": "#A8DEFF",
+        "OnAccent": "#092641"
+      },
+      "seedDip": {
+        "panelRadius": 2,
+        "panelPadding": 12,
+        "sensorRowHeight": 34
+      },
+      "references": [
+        {
+          "title": "Deep Blue Technical UI",
+          "url": "https://dribbble.com/shots/27215407-Industrial-Automation-Deep-Blue-Technical-UI"
+        },
+        {
+          "title": "Blueprint UI katalogi",
+          "url": "https://dribbble.com/search/blueprint-ui"
+        }
+      ]
+    },
+    {
+      "designId": "D15",
+      "presetId": "aurora-gradient",
+      "displayName": "Aurora Gradient",
+      "selections": [
+        {
+          "selectionId": "S17",
+          "catalogId": "B33"
+        }
+      ],
+      "galleryTextUz": "Indigo va binafsha fon ustidagi yaxlit panellar ma’lumotni aniq ko‘rsatadi.",
+      "seedColors": {
+        "Background": "#111328",
+        "Surface": "#20243F",
+        "Text": "#F8F8FF",
+        "Muted": "#C5C8E5",
+        "Accent": "#BFB6FF",
+        "OnAccent": "#191632"
+      },
+      "seedDip": {
+        "panelRadius": 14,
+        "panelPadding": 18,
+        "sensorRowHeight": 40
+      },
+      "references": [
+        {
+          "title": "Nebula Flow",
+          "url": "https://dribbble.com/shots/26790638-Luminex-OS-Nebula-Flow-Futuristic-Gradient-Dashboard-UI-Figma"
+        }
+      ]
+    }
+  ]
+}

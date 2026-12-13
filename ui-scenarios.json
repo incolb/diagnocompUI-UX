@@ -1,0 +1,145 @@
+{
+  "packageVersion": "1.0",
+  "purpose": "Synthetic test inputs for the DiagnoComp UI. Adapt to existing test APIs. Never ship as detected hardware or live metrics.",
+  "spec": "DIAGNOCOMP_UI_IMPLEMENTATION_TASK.md",
+  "presets": "presets.json",
+  "isolation": "Start each case independently. Reset the synthetic source, storage and counters between cases. Use the stated events in order.",
+  "fixtures": {
+    "dualGpu": {
+      "deviceType": "desktop",
+      "components": [
+        {"componentId": "gpu-a", "name": "Test GPU", "type": "discrete", "sensorId": "load-a", "unit": "%"},
+        {"componentId": "gpu-b", "name": "Test GPU", "type": "discrete", "sensorId": "load-b", "unit": "%"}
+      ],
+      "initial": {
+        "committedId": "cad-engineering",
+        "componentId": "gpu-b",
+        "sensorId": "load-b",
+        "pinnedSensorIds": ["load-b"],
+        "search": "GPU",
+        "cameraTarget": "gpu-b"
+      },
+      "samples": [
+        {"offsetMs": 0, "load-a": 12, "load-b": 91},
+        {"offsetMs": 1100, "load-a": 13, "load-b": 93},
+        {"offsetMs": 2350, "load-a": 10, "load-b": 95}
+      ],
+      "telemetryFlags": {"gpu-a": "normal", "gpu-b": "highLoad"},
+      "notes": "Flags are provided by the test source, not thresholds to implement. Emit only the samples requested by each case, starting with sample 0 at the initial frame. Keep all three in the visible history window."
+    }
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "qa": ["QA01", "QA02", "QA13"],
+      "steps": [
+        "Read the expected presetId set from presets.json. Compare it to the actual gallery entries.",
+        "For each preset, preview it, apply it, inspect the overview and focused GPU, then restart the app.",
+        "Compare layout, material and typography against section 7 and record the two frames."
+      ],
+      "expect": {"selections": 17, "uniquePresets": 15, "activeAtOnce": 1, "matchingPersistedId": true, "comparisonFrames": 30}
+    },
+    {
+      "id": "C02",
+      "qa": ["QA02", "QA04", "QA05", "QA11"],
+      "fixture": "dualGpu",
+      "steps": [
+        "Start with sample 0 and focus gpu-b. Record camera, filters, device revision, monitoring subscriptions and host instances.",
+        "Preview aurora-gradient and emit sample 1 while the preview is open.",
+        "Apply it and emit sample 2. Check the state before restart. Compare counters to the baseline.",
+        "Restart with the same test store and verify the committed preset and pin only."
+      ],
+      "beforeRestart": {
+        "componentId": "gpu-b", "sensorId": "load-b", "history": [91, 93, 95],
+        "min": 91, "mean": 93, "max": 95, "current": 95, "unit": "%",
+        "cameraTarget": "gpu-b", "search": "GPU", "highLoadComponents": ["gpu-b"],
+        "extraCollectors": 0, "extraHosts": 0, "styleTriggeredScans": 0, "styleTriggeredGeometryRebuilds": 0
+      },
+      "expect": {"committedId": "aurora-gradient", "pinnedSensorIds": ["load-b"]}
+    },
+    {
+      "id": "C03",
+      "qa": ["QA03", "QA04"],
+      "fixture": "dualGpu",
+      "steps": [
+        "Delay loading blueprint. Preview blueprint and immediately preview spatial-glass.",
+        "Finish loading spatial-glass before blueprint. Confirm the active preview stays spatial-glass.",
+        "Emit sample 1 and cancel with Escape once. Complete any pending work."
+      ],
+      "expect": {"committedId": "cad-engineering", "previewId": null, "cameraTarget": "gpu-b", "current": 93, "persistedWrites": 0}
+    },
+    {
+      "id": "C04",
+      "qa": ["QA03"],
+      "fixture": "dualGpu",
+      "steps": [
+        "Use a disposable test store with a sentinel field outside appearance. Preview linear.",
+        "Simulate a failed settings write when applying. Verify visible error and retry option.",
+        "Reopen with the original store. Separately, inject an unrecognized presetId and verify safe fallback."
+      ],
+      "expect": {"afterFailure": "cad-engineering", "unrelatedFieldsPreserved": true, "unknownIdUsesValidFallback": true, "pinnedSensorIds": ["load-b"]}
+    },
+    {
+      "id": "C05",
+      "qa": ["QA04", "QA05"],
+      "fixture": "dualGpu",
+      "steps": [
+        "Reverse the order of the two devices. Check gpu-b is still selected. Preview bento-grid.",
+        "Disconnect gpu-b. Emit a delayed load-b sample from the previous revision. Cancel preview."
+      ],
+      "expect": {"remainingGpu": "gpu-a", "disconnectedNotice": true, "wrongDeviceAutoSelection": false, "loadBTransferredToA": false, "staleGeometryRestored": false}
+    },
+    {
+      "id": "C06",
+      "qa": ["QA07"],
+      "samples": [
+        {"offsetMs": 0, "status": "ok", "value": 0},
+        {"offsetMs": 800, "status": "missing", "value": null},
+        {"offsetMs": 1900, "status": "stale", "value": 0},
+        {"offsetMs": 3350, "status": "error", "value": null},
+        {"offsetMs": 4400, "status": "ok", "value": 40}
+      ],
+      "steps": ["Replay a single percent sensor in scientific-telemetry. Keep the whole window visible. Switch to monochrome and compare. Test unsupported separately."],
+      "expect": {"validSamples": [0, 40], "min": 0, "mean": 20, "max": 40, "lineAcrossGap": false, "unsupportedPresentedAsZero": false}
+    },
+    {
+      "id": "C07",
+      "qa": ["QA06"],
+      "steps": [
+        "Test a laptop with an integrated GPU, a desktop with an integrated GPU and an unknown desktop case in separate runs.",
+        "Test two CPUs and several disks, then suppress cooling information."
+      ],
+      "expect": ["Laptop stays intact", "No invented discrete card", "Estimate labeled", "All known devices selectable", "Cooling uncertainty visible"]
+    },
+    {
+      "id": "C08",
+      "qa": ["QA08", "QA11"],
+      "steps": [
+        "Open with 3D unavailable. Use search and history. Change style to spatial-glass.",
+        "Restore the host, then inject an old-session selection and an invalid message. Hide and reopen the panel."
+      ],
+      "expect": {"monitoringContinues": true, "restoredPreset": "spatial-glass", "invalidMessagesApplied": 0, "hiddenAnimationFrames": 0, "duplicateSubscriptions": 0}
+    },
+    {
+      "id": "C09",
+      "qa": ["QA09", "QA10", "QA13"],
+      "dpiPercent": [100, 125, 150, 200],
+      "steps": [
+        "Inspect all presets in wide and narrow windows, including a move between monitors and all supported languages.",
+        "Check keyboard navigation, text scaling, Windows contrast, reduced motion and reduced effects.",
+        "Inspect model callouts, long sensor names, units and dialogs. Turn system contrast off again."
+      ],
+      "expect": ["No essential content clipped", "No panel hidden behind 3D", "Keyboard reaches every action", "Contrast does not overwrite saved preset"]
+    },
+    {
+      "id": "C10",
+      "qa": ["QA11", "QA12"],
+      "steps": [
+        "Run the published app offline under an ordinary account. Open and close the gallery 20 times.",
+        "Cycle through all 15 presets twice. Minimize, resume, sleep, wake and close.",
+        "Measure host and renderer against the same baseline. Record the metrics in REPORT_TEMPLATE.md."
+      ],
+      "expect": {"styleChangesAttempted": 30, "remoteAssetsRequired": false, "extraCollectors": 0, "orphanedSubscriptions": 0, "orphanedOwnedHosts": 0}
+    }
+  ]
+}
